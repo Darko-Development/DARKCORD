@@ -1,0 +1,21 @@
+/* Darko's Link Checker - permanently flagged bad link styling */
+
+a[data-darko-bad-link="true"] {
+    color: #ff4444 !important;
+    text-decoration: underline wavy #ff4444 !important;
+    text-decoration-thickness: 1.5px !important;
+    background: rgba(255, 68, 68, 0.14) !important;
+    border-radius: 4px !important;
+    padding: 0 3px !important;
+    font-weight: 600 !important;
+}
+
+a[data-darko-bad-link="true"]::before {
+    content: "⚠ ";
+    font-size: 0.9em;
+}
+
+a[data-darko-bad-link="true"]:hover {
+    color: #ff6b6b !important;
+    background: rgba(255, 68, 68, 0.24) !important;
+}
