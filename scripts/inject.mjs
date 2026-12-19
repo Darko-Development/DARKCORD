@@ -28,6 +28,7 @@ function findAllDiscordResources() {
     const platform = process.platform;
     const candidates = [];
 
+
     if (platform === "win32") {
         const localAppData = process.env.LOCALAPPDATA || "";
 
@@ -57,8 +58,21 @@ function findAllDiscordResources() {
             "/opt/discord/resources",
             "/opt/Discord/resources",
             join(process.env.HOME || "", ".local/share/flatpak/app/com.discordapp.Discord/current/active/files/discord/resources"),
-            "/snap/discord/current/usr/share/discord/resources"
+            "/snap/discord/current/usr/share/discord/resources",
         );
+        for (const channel of ["discord", "discordptb", "discordcanary", "discorddevelopment"]) {
+            const base = join(process.env.HOME, ".config", channel);
+            if (!existsSync(base)) continue;
+            try {
+                const versions = readdirSync(base)
+                    .filter(d => /^app-\d+\.\d+\.\d+$/.test(d))
+                    .sort()
+                    .reverse();
+                for (const ver of versions) {
+                    candidates.push(join(base, ver, "resources"));
+                }
+            } catch { }
+        }
     }
 
     // Filter paths that exist and contain app.asar or app/
