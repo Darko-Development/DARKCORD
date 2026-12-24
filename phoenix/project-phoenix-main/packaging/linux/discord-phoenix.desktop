@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Discord Phoenix
+GenericName=Chat Client
+Comment=Unofficial native Discord client (not affiliated with Discord Inc.)
+Exec=discord-phoenix %U
+Icon=discord-phoenix
+Terminal=false
+Categories=Network;InstantMessaging;Chat;
+Keywords=chat;voice;messaging;
+MimeType=x-scheme-handler/discord;
+StartupWMClass=discord-phoenix

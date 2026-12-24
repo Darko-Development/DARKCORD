@@ -1,0 +1,93 @@
+use gpui::{AnyElement, ClipboardItem, Context, IntoElement, Pixels, Point, SharedString, Window};
+
+pub use phoenix_chat_ui::announce::*;
+use phoenix_chat_ui::uploads::ChatStateHost;
+use phoenix_chat_ui::announce_view::AnnounceHost;
+pub use phoenix_chat_ui::announce_view::{active, after_sent, channel, enter_inserts_newline, finish_submit, is_active, prepare_submit, render};
+
+use crate::{
+    actions::guard::GuardedWrite,
+    app::PhoenixApp,
+    model::Id,
+    ui::chat::state::{EmojiTarget, PendingFile},
+    ui::extra_menus::{Target, close, open, opened},
+    ui::pickers,
+};
+
+impl AnnounceHost for PhoenixApp {
+    fn uploads_mut(&mut self) -> &mut Vec<PendingFile> {
+        &mut self.chat.uploads
+    }
+
+    fn push_upload(&mut self, name: String, bytes: Vec<u8>) -> bool {
+        ChatStateHost::push_upload(self, name, bytes)
+    }
+
+    fn paste_clipboard(&mut self, item: &ClipboardItem, cx: &mut Context<Self>) -> bool {
+        ChatStateHost::paste_clipboard(self, item, cx)
+    }
+
+    fn prompt_attach(&mut self, cx: &mut Context<Self>) {
+        PhoenixApp::prompt_attach(self, cx);
+    }
+
+    fn submit_composer(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        PhoenixApp::submit_composer(self, window, cx);
+    }
+
+    fn can_thread(&self, channel: Id) -> bool {
+        crate::commands::builtin::context(self, channel).thread
+    }
+
+    fn send_blocked(&self, channel: Id) -> bool {
+        self.nav.extras.get(&channel).is_some_and(|x| x.send_blocked)
+    }
+
+    fn composer_placeholder(&self) -> SharedString {
+        super::composer::placeholder(self)
+    }
+
+    fn typing_bar(&self, window: &Window) -> AnyElement {
+        super::composer::typing(self, window).into_any_element()
+    }
+
+    fn upload_tray(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
+        super::composer::upload_tray_for(self, cx)
+    }
+
+    fn toggle_gif_picker(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        pickers::toggle(self, pickers::Tab::Gif, pickers::EmojiTarget::Composer, window, cx);
+    }
+
+    fn open_composer_emoji(&mut self, cx: &mut Context<Self>) {
+        PhoenixApp::open_emoji_picker(self, EmojiTarget::Composer, cx);
+    }
+
+    fn create_thread_from(&mut self, channel: Id, message: Id, name: &str, cx: &mut Context<Self>) {
+        self.blocked_write(GuardedWrite::thread_from_message(channel.0, message.0, name), cx);
+    }
+
+    fn crosspost(&mut self, channel: Id, message: Id, cx: &mut Context<Self>) {
+        self.blocked_write(GuardedWrite::crosspost(channel.0, message.0), cx);
+    }
+
+    fn announce_flags(channel: Id) -> (bool, bool) {
+        crate::ui::extra_menus::announce_flags(channel)
+    }
+
+    fn send_menu_open() -> bool {
+        matches!(opened(), Some(Target::AnnouncementSend { .. }))
+    }
+
+    fn any_menu_open() -> bool {
+        opened().is_some()
+    }
+
+    fn open_send_menu(channel: Id, can_thread: bool, pos: Point<Pixels>, window: &mut Window) {
+        open(Target::AnnouncementSend { channel, can_thread }, pos, window);
+    }
+
+    fn close_menu() {
+        close();
+    }
+}

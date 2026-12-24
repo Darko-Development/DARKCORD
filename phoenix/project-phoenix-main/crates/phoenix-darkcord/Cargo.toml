@@ -1,0 +1,16 @@
+[package]
+name = "phoenix-darkcord"
+version.workspace = true
+edition.workspace = true
+description = "Darkcord plugin compatibility layer for Discord Phoenix (native Rust, no Electron/DOM)"
+publish = false
+
+[lib]
+name = "phoenix_darkcord"
+path = "src/lib.rs"
+
+[dependencies]
+parking_lot = "0.13"
+regex = "1"
+serde_json = "1"
+tracing = "0.1"

@@ -1,0 +1,39 @@
+End-User License Agreement (EULA) for Darkcord
+Effective Date: December 18, 2026
+Official Repository: https://github.com/Darko-Development/DARKCORD
+
+Please read this agreement carefully before installing, copying, modifying, or using Darkcord ("the Software"). By installing, copying, modifying, distributing, or using the Software, you agree to the terms below. If you do not agree, do not install, copy, modify, or use the Software.
+
+1. Freedom to Use, Copy, and Create Your Own Version
+Subject to the conditions in Section 2, you are free to:
+- Download, install, and use Darkcord on an unlimited number of devices.
+- Copy, inspect, modify, fork, and build upon the Software to create your own version or derivative works.
+- Share and redistribute original or modified versions of the Software.
+
+2. Required Conditions for Copies, Forks, and Modified Versions
+If you copy, fork, redistribute, or create your own version of Darkcord, you MUST follow both of these rules:
+
+(a) Keep It Branded as Darkcord
+- Your copy, fork, or modified version must remain clearly branded as "Darkcord" and preserve original attribution and credit to Darko Development and the official repository (https://github.com/Darko-Development/DARKCORD).
+- You may not rebrand, rename, or remove Darkcord branding to pass the Software off as an unrelated product.
+- If you modify the Software, you should clearly label your build as a modified or community version of Darkcord so users can distinguish it from official releases.
+
+(b) Keep It Fully Free and Fully Open Source
+- The Software and any copy, fork, or modified version must remain completely free of charge. You may not sell it, place it behind a paywall, charge subscription fees, or gate any features behind payment.
+- The Software and any copy, fork, or modified version must remain fully open source. You must make the complete, readable, unobfuscated source code—including all of your changes—publicly available under these same terms at no cost.
+- You may not distribute closed-source, proprietary, or intentionally obfuscated forks or builds of Darkcord.
+
+3. Third-Party and Upstream Components
+Darkcord includes components and libraries that may be covered by separate open-source licenses (such as GPL-3.0-or-later and other applicable notices included in the repository). Nothing in this agreement removes or overrides the rights or obligations required by those upstream licenses.
+
+4. Ownership and Attribution
+Darko Development and the respective contributors retain copyright and authorship rights to their original contributions. All original copyright notices, license notices, and repository credits must remain intact in every copy or fork.
+
+5. Compliance and Termination
+Your rights under this agreement continue automatically as long as you follow its terms. If you violate any condition—including removing Darkcord branding, charging money for a build, or distributing a closed-source version—your permission to copy, modify, or distribute the Software terminates until you come back into full compliance (or cease distribution).
+
+6. No Warranty
+Darkcord is provided "as is," without warranty of any kind, express or implied, including without limitation any warranties of merchantability, fitness for a particular purpose, uptime, compatibility, or non-infringement. You use the Software and any third-party or modified builds entirely at your own risk.
+
+7. Limitation of Liability
+To the maximum extent permitted by law, Darko Development, the authors, and contributors shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages—including loss of data, account actions, service interruptions, or any other losses—arising from the use of or inability to use the Software.
