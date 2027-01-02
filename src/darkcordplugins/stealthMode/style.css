@@ -1,0 +1,48 @@
+/* Stealth Mode - hide all Darkcord plugin UI without disabling plugins or blocking Settings access */
+
+/* Plugin buttons: header bar, channel toolbar, chat bar, user area, toolbox */
+body.darkcord-stealth .vc-header-bar-btns,
+body.darkcord-stealth .vc-channel-toolbar-btns,
+body.darkcord-stealth .vc-chat-bar-btns,
+body.darkcord-stealth .vc-user-area-btns,
+body.darkcord-stealth .vc-toolbox-btn,
+body.darkcord-stealth .vc-plugin-btn,
+body.darkcord-stealth [class*="vc-chatbar-button"],
+body.darkcord-stealth [class*="vc-toolbar-btn"],
+
+/* Titlebar & nav injected elements */
+body.darkcord-stealth #darkcord-titlebar-btn,
+body.darkcord-stealth #darkcord-titlebar-link-style,
+body.darkcord-stealth .nai-nav-item,
+body.darkcord-stealth #darko-btn-dual-discord,
+
+/* Darkos Utility Plugin & custom Darkcord badges/overlays/panels */
+body.darkcord-stealth .darko-vc-badge,
+body.darkcord-stealth [class*="darko-vc-"],
+body.darkcord-stealth [class*="darko-dual-"],
+body.darkcord-stealth [class*="darko-real-"],
+body.darkcord-stealth [id^="darko-"],
+body.darkcord-stealth [class*="vc-voice-sessions"],
+body.darkcord-stealth [class*="voice-sessions"],
+body.darkcord-stealth [class*="soundcord"],
+body.darkcord-stealth [class*="sc-player"],
+body.darkcord-stealth [id^="darko-floating"],
+body.darkcord-stealth [id^="darko-hud"],
+body.darkcord-stealth [id^="vc-voice-sessions"],
+body.darkcord-stealth .vc-spotify-player,
+body.darkcord-stealth .vc-timeBar,
+body.darkcord-stealth .vc-message-logger-indicator,
+body.darkcord-stealth .vc-typing-indicator,
+body.darkcord-stealth .vc-member-count,
+body.darkcord-stealth .vc-read-all-button,
+body.darkcord-stealth .vc-platform-indicator,
+body.darkcord-stealth .vc-badge-wrap,
+body.darkcord-stealth [data-darko-bad-link="true"]::before {
+    display: none !important;
+}
+
+/* Keep bad-link styling subtle in stealth mode without removing safety hover */
+body.darkcord-stealth a[data-darko-bad-link="true"] {
+    color: inherit !important;
+    text-decoration: none !important;
+}

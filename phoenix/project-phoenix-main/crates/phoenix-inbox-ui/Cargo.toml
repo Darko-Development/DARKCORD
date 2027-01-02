@@ -1,0 +1,27 @@
+[package]
+name = "phoenix-inbox-ui"
+version.workspace = true
+edition.workspace = true
+description = "Discord Phoenix - inbox: unreads, mentions, for you"
+
+[lib]
+name = "phoenix_inbox_ui"
+path = "src/lib.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+gpui = { package = "gpui-pre", version = "=0.3.12" }
+gpui-component = "0.10.0"
+phoenix-backend = { path = "../phoenix-backend" }
+phoenix-home-ui = { path = "../phoenix-home-ui" }
+phoenix-actions = { path = "../phoenix-actions" }
+phoenix-chat-ui = { path = "../phoenix-chat-ui" }
+phoenix-server-pages-ui = { path = "../phoenix-server-pages-ui" }
+phoenix-shell-ui = { path = "../phoenix-shell-ui" }
+phoenix-host = { path = "../phoenix-host" }
+phoenix-i18n = { path = "../phoenix-i18n" }
+phoenix-modals-ui = { path = "../phoenix-modals-ui" }
+phoenix-model = { path = "../phoenix-model" }
+phoenix-text = { path = "../phoenix-text" }
+phoenix-theme = { path = "../phoenix-theme" }
+phoenix-ui-kit = { path = "../phoenix-ui-kit" }

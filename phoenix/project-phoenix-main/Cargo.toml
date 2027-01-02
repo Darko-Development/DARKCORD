@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor/*"]
+
+[workspace.package]
+version = "0.1.0-beta.3.3"
+edition = "2024"
+
+[profile.release]
+lto = false
+codegen-units = 32
+incremental = true
+panic = "abort"
+strip = false
+opt-level = 1
+
+[profile.release.package."*"]
+opt-level = 1
+debug = false
+
+[profile.bench]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+debug = "line-tables-only"
+strip = "none"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev-fast]
+inherits = "dev"
+debug = false
+incremental = true
+codegen-units = 256
+
+[profile.dev-fast.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[patch.crates-io]
+gpui-pre = { git = "https://github.com/RoxasYTB/project-phoenix", rev = "5ca1e8fb8aa855d86c9828cbb6073ad9ab75bb0c" }
+gpui-pre-wgpu = { git = "https://github.com/RoxasYTB/project-phoenix", rev = "5ca1e8fb8aa855d86c9828cbb6073ad9ab75bb0c" }
+gpui-base = { git = "https://github.com/RoxasYTB/project-phoenix", rev = "5ca1e8fb8aa855d86c9828cbb6073ad9ab75bb0c" }
+gpui-pre-linux = { git = "https://github.com/RoxasYTB/project-phoenix", rev = "5ca1e8fb8aa855d86c9828cbb6073ad9ab75bb0c" }
+gpui-pre-windows = { git = "https://github.com/RoxasYTB/project-phoenix", rev = "5ca1e8fb8aa855d86c9828cbb6073ad9ab75bb0c" }
+cosmic-text = { path = "vendor/cosmic-text" }

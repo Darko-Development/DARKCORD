@@ -1,0 +1,147 @@
+/*
+ * DARKCORD Scoped Purple Settings Theme
+ * Strictly scoped to DARKCORD settings tabs, modals, and desktop settings.
+ * Does NOT touch Discord chat UI or user themes.
+ */
+
+.vc-settings-tab,
+.vc-settings-modal,
+.nc-modal-root {
+    --darkcord-purple: #a855f7;
+    --darkcord-purple-bright: #c084fc;
+    --darkcord-purple-deep: #7c3aed;
+    --darkcord-purple-hover: #9333ea;
+    --darkcord-purple-surface: rgba(24, 14, 42, 0.72);
+    --darkcord-purple-surface-hover: rgba(34, 20, 58, 0.88);
+    --darkcord-purple-border: rgba(168, 85, 247, 0.28);
+    --darkcord-purple-border-hover: rgba(192, 132, 252, 0.55);
+}
+
+/* Settings Headings & Dividers */
+.vc-settings-tab h1,
+.vc-settings-tab h2,
+.vc-settings-tab h3,
+.vc-settings-modal h1,
+.vc-settings-modal h2,
+.vc-plugin-modal-title,
+.vcd-settings-title,
+.vcd-settings-category-title {
+    color: #e9d5ff !important;
+}
+
+.vc-settings-tab-bar {
+    border-bottom: 1px solid var(--darkcord-purple-border) !important;
+}
+
+.vc-settings-tab-bar-item[class*="selected"],
+.vc-settings-tab-bar-item:hover {
+    color: var(--darkcord-purple-bright) !important;
+}
+
+/* Plugin & Addon Cards */
+.vc-settings-tab .vc-addon-card,
+.vc-settings-tab .vc-settings-card,
+.vc-settings-modal .vc-addon-card {
+    background-color: var(--darkcord-purple-surface) !important;
+    border: 1px solid var(--darkcord-purple-border) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+}
+
+.vc-settings-tab .vc-addon-card:hover,
+.vc-settings-tab .vc-settings-card:hover {
+    background-color: var(--darkcord-purple-surface-hover) !important;
+    border-color: var(--darkcord-purple-border-hover) !important;
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.22) !important;
+}
+
+/* Special Header Card (DARKCORD Settings banner) */
+.vc-settings-tab .vc-special-card-special {
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(24, 14, 42, 0.88)) !important;
+    border: 1px solid rgba(192, 132, 252, 0.35) !important;
+    border-radius: 10px;
+}
+
+/* Filter Tabs in Plugins/Themes */
+.vc-plugins-filter-btn:hover {
+    color: #e9d5ff !important;
+}
+
+.vc-plugins-filter-btn.vc-plugins-active {
+    border-bottom: 2px solid #a855f7 !important;
+    color: #c084fc !important;
+}
+
+/* Inputs, Search Bars, Selects inside Settings Tabs & Modals */
+.vc-settings-tab input[type="text"],
+.vc-settings-tab input[type="search"],
+.vc-settings-tab textarea,
+.vc-settings-tab .vc-settings-theme-links,
+.vc-settings-modal input[type="text"],
+.vc-settings-modal textarea {
+    background-color: rgba(17, 11, 30, 0.85) !important;
+    border: 1px solid rgba(168, 85, 247, 0.3) !important;
+    color: #f3e8ff !important;
+}
+
+.vc-settings-tab input[type="text"]:focus,
+.vc-settings-tab input[type="search"]:focus,
+.vc-settings-tab textarea:focus,
+.vc-settings-tab .vc-settings-theme-links:focus,
+.vc-settings-modal input[type="text"]:focus,
+.vc-settings-modal textarea:focus {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2) !important;
+}
+
+/* Primary & Secondary Buttons inside DARKCORD Settings */
+.vc-settings-tab button[class*="lookFilled"][class*="colorBrand"],
+.vc-settings-modal button[class*="lookFilled"][class*="colorBrand"],
+.nc-modal-root button[class*="lookFilled"][class*="colorBrand"] {
+    background-color: #7c3aed !important;
+    color: #ffffff !important;
+}
+
+.vc-settings-tab button[class*="lookFilled"][class*="colorBrand"]:hover,
+.vc-settings-modal button[class*="lookFilled"][class*="colorBrand"]:hover,
+.nc-modal-root button[class*="lookFilled"][class*="colorBrand"]:hover {
+    background-color: #9333ea !important;
+}
+
+.vc-settings-tab button[class*="lookFilled"][class*="colorPrimary"],
+.vc-settings-modal button[class*="lookFilled"][class*="colorPrimary"] {
+    background-color: rgba(139, 92, 246, 0.18) !important;
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    color: #f3e8ff !important;
+}
+
+.vc-settings-tab button[class*="lookFilled"][class*="colorPrimary"]:hover,
+.vc-settings-modal button[class*="lookFilled"][class*="colorPrimary"]:hover {
+    background-color: rgba(139, 92, 246, 0.3) !important;
+    border-color: rgba(192, 132, 252, 0.55) !important;
+}
+
+/* Links inside DARKCORD Settings */
+.vc-settings-tab a,
+.vc-settings-modal a {
+    color: #c084fc;
+}
+
+.vc-settings-tab a:hover,
+.vc-settings-modal a:hover {
+    color: #e9d5ff;
+}
+
+/* CompactMode DARKCORD Modal */
+.nc-modal-root {
+    background: linear-gradient(180deg, #160e26 0%, #100a1c 100%) !important;
+    border: 1px solid rgba(168, 85, 247, 0.32) !important;
+}
+
+.nc-modal-sidebar {
+    background-color: rgba(18, 11, 32, 0.92) !important;
+    border-right: 1px solid rgba(168, 85, 247, 0.22) !important;
+}
+
+.nc-modal-sidebar-header {
+    color: #e9d5ff !important;
+}

@@ -1,0 +1,33 @@
+[package]
+name = "phoenix-settings-ui"
+version.workspace = true
+edition.workspace = true
+description = "Discord Phoenix - user settings pages, built on AppHost"
+
+[lib]
+name = "phoenix_settings_ui"
+path = "src/lib.rs"
+
+[dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.12" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+futures = "0.3"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+parking_lot = "0.13"
+serde_json = "1"
+phoenix-backend = { path = "../phoenix-backend" }
+phoenix-darkcord = { path = "../phoenix-darkcord" }
+phoenix-media = { path = "../phoenix-media" }
+phoenix-model = { path = "../phoenix-model" }
+phoenix-shell-ui = { path = "../phoenix-shell-ui" }
+gpui-component = "0.10.0"
+phoenix-host = { path = "../phoenix-host" }
+phoenix-api = { path = "../phoenix-api" }
+phoenix-base = { path = "../phoenix-base" }
+phoenix-desktop = { path = "../phoenix-desktop" }
+phoenix-i18n = { path = "../phoenix-i18n" }
+phoenix-text = { path = "../phoenix-text" }
+phoenix-theme = { path = "../phoenix-theme" }
+phoenix-ui-kit = { path = "../phoenix-ui-kit" }
+phoenix-voice = { path = "../phoenix-voice" }
+phoenix-voice-session = { path = "../phoenix-voice-session" }

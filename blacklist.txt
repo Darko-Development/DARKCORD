@@ -1,0 +1,13 @@
+macOsButtons
+cursorMacOS
+wordBomb
+multiInstance
+soundcloudPlayer
+youtubePlayer
+autoTranslateDarkcord
+fixScreenshare
+mullvadDNS
+streamProof
+voiceDictation
+darkcordUpdater
+stereoInstaller

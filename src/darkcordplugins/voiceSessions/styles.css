@@ -1,0 +1,1298 @@
+.vs-modal {
+    display: flex;
+    width: 1000px;
+    max-width: 94vw;
+    height: 660px;
+    max-height: 86vh;
+    background: #111214;
+    color: #dbdee1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2b2d31;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    font-family: var(--font-primary, "gg sans", sans-serif);
+}
+
+.vs-sidebar {
+    width: 280px;
+    min-width: 250px;
+    background: #16171b;
+    border-right: 1px solid #26272d;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.vs-search-wrap {
+    padding: 12px;
+    border-bottom: 1px solid #26272d;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vs-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e1f24;
+    border: 1px solid #2d2f36;
+    border-radius: 6px;
+    padding: 6px 9px;
+}
+
+.vs-search-box:focus-within {
+    border-color: #7c3aed;
+}
+
+.vs-search-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f2f3f5;
+    font-size: 13px;
+    width: 100%;
+}
+
+.vs-search-input::placeholder {
+    color: #80848e;
+}
+
+.vs-filter-row {
+    display: flex;
+    gap: 6px;
+}
+
+.vs-filter-pill {
+    flex: 1;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: 1px solid #2d2f36;
+    background: #1e1f24;
+    color: #949ba4;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.vs-filter-pill:hover {
+    color: #dbdee1;
+    background: #26272e;
+}
+
+.vs-filter-pill.active {
+    background: rgba(124, 58, 237, 0.22);
+    border-color: #7c3aed;
+    color: #e9d5ff;
+}
+
+.vs-server-list,
+.vs-sessions-scroll,
+.vs-session-members {
+    scrollbar-width: thin;
+    scrollbar-color: #3a3248 transparent;
+}
+
+.vs-server-list::-webkit-scrollbar,
+.vs-sessions-scroll::-webkit-scrollbar,
+.vs-session-members::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vs-server-list::-webkit-scrollbar-track,
+.vs-sessions-scroll::-webkit-scrollbar-track,
+.vs-session-members::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.vs-server-list::-webkit-scrollbar-thumb,
+.vs-sessions-scroll::-webkit-scrollbar-thumb,
+.vs-session-members::-webkit-scrollbar-thumb {
+    background: #3a3248;
+    border-radius: 3px;
+}
+
+.vs-server-list::-webkit-scrollbar-thumb:hover,
+.vs-sessions-scroll::-webkit-scrollbar-thumb:hover,
+.vs-session-members::-webkit-scrollbar-thumb:hover {
+    background: #5b4875;
+}
+
+.vs-server-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vs-server-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.vs-server-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.vs-server-row:hover {
+    background: #202127;
+}
+
+.vs-guild-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #3b2d54;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #e9d5ff;
+}
+
+.vs-server-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    color: #dbdee1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: #80848e;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    min-width: 18px;
+    text-align: right;
+}
+
+.vs-count.live {
+    color: #a78bfa;
+}
+
+.vs-channel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-left: 14px;
+    margin-bottom: 4px;
+}
+
+.vs-channel-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #949ba4;
+    font-size: 13px;
+    user-select: none;
+}
+
+.vs-channel-row:hover {
+    background: #202127;
+    color: #dbdee1;
+}
+
+.vs-channel-row.selected {
+    background: rgba(124, 58, 237, 0.2);
+    color: #f3e8ff;
+    font-weight: 500;
+}
+
+.vs-channel-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #111214;
+}
+
+.vs-main-header {
+    padding: 12px 18px;
+    border-bottom: 1px solid #26272d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #16171b;
+}
+
+.vs-main-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.vs-main-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f2f3f5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-main-sub {
+    font-size: 11.5px;
+    color: #949ba4;
+}
+
+.vs-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.vs-btn-subtle {
+    background: #1e1f24;
+    border: 1px solid #2d2f36;
+    color: #dbdee1;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.vs-btn-subtle:hover {
+    background: #2b2d36;
+    border-color: #7c3aed;
+    color: #f3e8ff;
+}
+
+.vs-sessions-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vs-session-card {
+    background: #17181c;
+    border: 1px solid #26272d;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.vs-session-card.live {
+    border-color: rgba(139, 92, 246, 0.45);
+}
+
+.vs-session-head {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    gap: 10px;
+}
+
+.vs-session-head-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+}
+
+.vs-session-head-left:hover {
+    background: rgba(124, 58, 237, 0.12);
+}
+
+.vs-mic-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: rgba(124, 58, 237, 0.18);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    color: #a78bfa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vs-session-time {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #f2f3f5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vs-live-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(124, 58, 237, 0.25);
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    color: #d8b4fe;
+}
+
+.vs-session-meta {
+    font-size: 11.5px;
+    color: #949ba4;
+    margin-top: 2px;
+}
+
+.vs-collapse-btn {
+    background: transparent;
+    border: none;
+    color: #949ba4;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.vs-collapse-btn:hover {
+    background: #23252c;
+    color: #f2f3f5;
+}
+
+.vs-session-body {
+    padding: 4px 14px 12px 14px;
+    border-top: 1px solid #23252c;
+}
+
+.vs-axis {
+    display: flex;
+    align-items: center;
+    margin-left: 168px;
+    margin-right: 54px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #80848e;
+    font-variant-numeric: tabular-nums;
+}
+
+.vs-session-members {
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.vs-participant-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 4px;
+    border-radius: 5px;
+}
+
+.vs-participant-row:hover {
+    background: #1e2026;
+}
+
+.vs-user-info {
+    width: 156px;
+    min-width: 156px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.vs-user-info:hover .vs-user-name {
+    color: #c4b5fd;
+    text-decoration: underline;
+}
+
+.vs-user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #2b2d31;
+}
+
+.vs-user-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #dbdee1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-track {
+    flex: 1;
+    height: 8px;
+    background: #23242a;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.vs-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 4px;
+    border-radius: 4px;
+    background: #7c3aed;
+}
+
+.vs-duration {
+    width: 46px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c4b5fd;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.vs-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #80848e;
+    padding: 32px;
+    gap: 6px;
+}
+
+.vs-empty-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #dbdee1;
+}
+
+.vs-channel-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.vs-channel-users {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 2px 4px 4px 20px;
+}
+
+.vs-channel-user-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.vs-channel-user-row:hover {
+    background: rgba(124, 58, 237, 0.14);
+}
+
+.vs-channel-user-row:hover .vs-channel-user-name {
+    color: #e9d5ff;
+    text-decoration: underline;
+}
+
+.vs-channel-user-avatar {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #2b2d31;
+}
+
+.vs-channel-user-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    color: #dbdee1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-channel-user-time {
+    font-size: 11px;
+    color: #c4b5fd;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+/* --- Networking, Diagnostics & History additions --- */
+
+.vs-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 18px;
+    background: #141519;
+    border-bottom: 1px solid #26272d;
+    flex-shrink: 0;
+    overflow-x: auto;
+}
+
+.vs-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #949ba4;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vs-tab:hover {
+    color: #dbdee1;
+    background: #1e1f24;
+}
+
+.vs-tab.active {
+    background: rgba(124, 58, 237, 0.2);
+    border-color: rgba(139, 92, 246, 0.55);
+    color: #f3e8ff;
+}
+
+.vs-tab-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.25);
+    color: #d8b4fe;
+    font-variant-numeric: tabular-nums;
+}
+
+.vs-session-head-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.vs-host-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 240px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid #2d2f36;
+    background: #1e1f24;
+    color: #dbdee1;
+    font-size: 11.5px;
+    font-family: var(--font-code, Consolas, monospace);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.vs-host-pill:hover {
+    border-color: #7c3aed;
+    background: rgba(124, 58, 237, 0.16);
+    color: #f3e8ff;
+}
+
+.vs-host-pill-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vs-host-pill-rtt {
+    font-size: 10.5px;
+    color: #c4b5fd;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    padding-left: 4px;
+    border-left: 1px solid #353742;
+}
+
+.vs-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #6d717c;
+}
+
+.vs-status-dot.ok {
+    background: #23a559;
+    box-shadow: 0 0 6px rgba(35, 165, 89, 0.55);
+}
+
+.vs-status-dot.warn {
+    background: #f0b232;
+    box-shadow: 0 0 6px rgba(240, 178, 50, 0.5);
+}
+
+.vs-status-dot.error {
+    background: #f23f43;
+    box-shadow: 0 0 6px rgba(242, 63, 67, 0.5);
+}
+
+.vs-net-drawer {
+    padding: 10px 14px 12px 14px;
+    background: #131418;
+    border-top: 1px solid #26272d;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vs-net-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.vs-net-drawer-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #c4b5fd;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.vs-net-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.vs-btn-xs {
+    background: #1e1f24;
+    border: 1px solid #2d2f36;
+    color: #dbdee1;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vs-btn-xs:hover:not(:disabled) {
+    border-color: #7c3aed;
+    background: rgba(124, 58, 237, 0.18);
+    color: #f3e8ff;
+}
+
+.vs-btn-xs:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.vs-net-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+.vs-net-card {
+    background: #17181c;
+    border: 1px solid #26272d;
+    border-radius: 7px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.vs-net-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #80848e;
+}
+
+.vs-net-value {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #f2f3f5;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vs-net-value.mono {
+    font-family: var(--font-code, Consolas, monospace);
+    font-size: 12px;
+}
+
+.vs-net-sub {
+    font-size: 11px;
+    color: #949ba4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vs-addr-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.vs-addr-chip {
+    font-family: var(--font-code, Consolas, monospace);
+    font-size: 11px;
+    color: #e9d5ff;
+    background: #1e1f24;
+    border: 1px solid #30323c;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+.vs-section-card {
+    background: #17181c;
+    border: 1px solid #26272d;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vs-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.vs-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f2f3f5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vs-tip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vs-tip-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #131418;
+    border: 1px solid #23252c;
+}
+
+.vs-tip-row.ok {
+    border-left: 3px solid #23a559;
+}
+
+.vs-tip-row.warn {
+    border-left: 3px solid #f0b232;
+}
+
+.vs-tip-row.error {
+    border-left: 3px solid #f23f43;
+}
+
+.vs-tip-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f2f3f5;
+}
+
+.vs-tip-detail {
+    font-size: 11.5px;
+    color: #949ba4;
+    margin-top: 2px;
+}
+
+.vs-event-log {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.vs-event-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    background: #131418;
+}
+
+.vs-event-time {
+    font-family: var(--font-code, Consolas, monospace);
+    font-size: 10.5px;
+    color: #80848e;
+    flex-shrink: 0;
+}
+
+.vs-event-kind {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #c4b5fd;
+    min-width: 66px;
+    flex-shrink: 0;
+}
+
+.vs-event-msg {
+    color: #dbdee1;
+    flex: 1;
+    min-width: 0;
+}
+
+.vs-event-detail {
+    color: #80848e;
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+
+.vs-history-card {
+    background: #17181c;
+    border: 1px solid #26272d;
+    border-radius: 8px;
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vs-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.vs-history-meta {
+    font-size: 11.5px;
+    color: #949ba4;
+}
+
+.vs-privacy-note {
+    font-size: 11px;
+    color: #80848e;
+    background: #141519;
+    border: 1px solid #23252c;
+    border-radius: 6px;
+    padding: 7px 10px;
+}
+
+/* --- Over-the-top telemetry, sparklines, grades & analytics --- */
+
+.vs-grade-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    background: #23252c;
+    color: #dbdee1;
+    border: 1px solid #353742;
+    flex-shrink: 0;
+}
+
+.vs-grade-badge.sm {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 10px;
+    border-radius: 4px;
+}
+
+.vs-grade-badge.ok {
+    background: rgba(35, 165, 89, 0.18);
+    border-color: rgba(35, 165, 89, 0.5);
+    color: #7fe3a8;
+}
+
+.vs-grade-badge.warn {
+    background: rgba(240, 178, 50, 0.18);
+    border-color: rgba(240, 178, 50, 0.5);
+    color: #ffd67a;
+}
+
+.vs-grade-badge.error {
+    background: rgba(242, 63, 67, 0.18);
+    border-color: rgba(242, 63, 67, 0.5);
+    color: #ff9497;
+}
+
+.vs-hero-card {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(23, 24, 28, 0.96) 55%);
+    border: 1px solid rgba(139, 92, 246, 0.38);
+    border-radius: 9px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.vs-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.vs-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.vs-hero-grade {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    background: #1e1f24;
+    border: 1px solid #353742;
+    color: #f2f3f5;
+    flex-shrink: 0;
+}
+
+.vs-hero-grade.ok {
+    background: rgba(35, 165, 89, 0.18);
+    border-color: rgba(35, 165, 89, 0.55);
+    color: #7fe3a8;
+}
+
+.vs-hero-grade.warn {
+    background: rgba(240, 178, 50, 0.18);
+    border-color: rgba(240, 178, 50, 0.55);
+    color: #ffd67a;
+}
+
+.vs-hero-grade.error {
+    background: rgba(242, 63, 67, 0.18);
+    border-color: rgba(242, 63, 67, 0.55);
+    color: #ff9497;
+}
+
+.vs-hero-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f2f3f5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vs-hero-sub {
+    font-size: 11.5px;
+    color: #b5bac1;
+    margin-top: 2px;
+    font-family: var(--font-code, Consolas, monospace);
+}
+
+.vs-stability-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    color: #b5bac1;
+}
+
+.vs-stability-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: #23242a;
+    overflow: hidden;
+}
+
+.vs-stability-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    background: #7c3aed;
+}
+
+.vs-stability-fill.ok {
+    background: linear-gradient(90deg, #7c3aed, #23a559);
+}
+
+.vs-stability-fill.warn {
+    background: linear-gradient(90deg, #f0b232, #f59e0b);
+}
+
+.vs-stability-fill.error {
+    background: linear-gradient(90deg, #f23f43, #ef4444);
+}
+
+.vs-spark-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 8px;
+}
+
+.vs-spark-card {
+    background: #17181c;
+    border: 1px solid #26272d;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.vs-spark-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vs-spark-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f2f3f5;
+    font-variant-numeric: tabular-nums;
+}
+
+.vs-spark-svg {
+    width: 100%;
+    height: 44px;
+    display: block;
+}
+
+.vs-spark-mini {
+    width: 110px;
+    height: 24px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.vs-p-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10.5px;
+    color: #949ba4;
+    font-variant-numeric: tabular-nums;
+    border-top: 1px solid #23252c;
+    padding-top: 5px;
+    flex-wrap: wrap;
+}
+
+.vs-timeline-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.vs-state-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #1e1f24;
+    border: 1px solid #2d2f36;
+    font-size: 10.5px;
+    font-family: var(--font-code, Consolas, monospace);
+    color: #dbdee1;
+}
+
+.vs-state-chip.current {
+    border-color: rgba(139, 92, 246, 0.65);
+    background: rgba(124, 58, 237, 0.2);
+    color: #f3e8ff;
+}
+
+.vs-state-dur {
+    color: #949ba4;
+    font-size: 10px;
+}
+
+.vs-addr-ttl {
+    color: #949ba4;
+    font-size: 10px;
+    margin-left: 4px;
+}
+
+.vs-diff-row {
+    font-size: 11px;
+    color: #c4b5fd;
+    background: rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-family: var(--font-code, Consolas, monospace);
+}
+
+.vs-filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.vs-filter-chip {
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #2d2f36;
+    background: #1e1f24;
+    color: #949ba4;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.vs-filter-chip:hover {
+    color: #dbdee1;
+    border-color: #4a4d5c;
+}
+
+.vs-filter-chip.active {
+    background: rgba(124, 58, 237, 0.22);
+    border-color: #7c3aed;
+    color: #f3e8ff;
+}
+
+.vs-region-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vs-region-table th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #80848e;
+    font-weight: 700;
+    padding: 4px 6px;
+    border-bottom: 1px solid #26272d;
+}
+
+.vs-region-table td {
+    padding: 5px 6px;
+    color: #dbdee1;
+    border-bottom: 1px solid #1e2026;
+}
+
+.vs-region-table tr:last-child td {
+    border-bottom: none;
+}
+
+.vs-hist-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.vs-hist-input {
+    flex: 1;
+    min-width: 150px;
+    background: #1e1f24;
+    border: 1px solid #2d2f36;
+    border-radius: 6px;
+    padding: 5px 9px;
+    color: #f2f3f5;
+    font-size: 12px;
+    outline: none;
+}
+
+.vs-hist-input:focus {
+    border-color: #7c3aed;
+}
+
+.vs-hist-input::placeholder {
+    color: #80848e;
+}
